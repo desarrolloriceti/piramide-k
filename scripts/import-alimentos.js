@@ -1,22 +1,32 @@
 /**
  * Script para importar alimentos desde JSON a Supabase
  * Uso: node scripts/import-alimentos.js
+ * 
+ * Nota: Usa NEXT_PUBLIC_SUPABASE_ANON_KEY de .env.local
+ * No necesita credenciales sensibles
  */
 
 import { createClient } from "@supabase/supabase-js";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
+import "dotenv/config.js"; // Cargar .env.local automáticamente
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
   console.error("❌ Error: Variables de entorno no configuradas");
-  console.error("NEXT_PUBLIC_SUPABASE_URL:", supabaseUrl ? "✓" : "✗");
-  console.error("SUPABASE_SERVICE_ROLE_KEY:", supabaseKey ? "✓" : "✗");
+  console.error("");
+  console.error("Verifica que .env.local exista con:");
+  console.error("  NEXT_PUBLIC_SUPABASE_URL=https://...");
+  console.error("  NEXT_PUBLIC_SUPABASE_ANON_KEY=...");
+  console.error("");
+  console.error("O copia desde .env.local.example:");
+  console.error("  cp .env.local.example .env.local");
+  console.error("");
   process.exit(1);
 }
 
