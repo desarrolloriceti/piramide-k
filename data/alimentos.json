@@ -1,1 +1,202 @@
-[]
+{
+  "recomendaciones_dieteticas_por_peso": {
+    "peso_normal": {
+      "descripcion": "Si usted tiene un peso normal para su estatura, un plan nutrimental servirá para mejorar sus hábitos alimenticios y prevenir el sobrepeso.",
+      "mujeres_kcal": "1600 - 1800 Kcal",
+      "hombres_kcal": "2000 - 2400 Kcal"
+    },
+    "sobrepeso": {
+      "descripcion": "Si su peso para la estatura aparece en la columna de sobrepeso, es necesario hacer unas pequeñas modificaciones en sus hábitos alimenticios.",
+      "mujeres_kcal": "1200 - 1400 Kcal",
+      "hombres_kcal": "1400 - 1600 Kcal"
+    },
+    "obesidad_grado_1": {
+      "descripcion": "Si su peso es grado de Obesidad 1, significa que usted tiene que restringir la cantidad de alimentos que consume mediante un plan diseñado especialmente para usted.",
+      "mujeres_kcal": "1200 - 1400 Kcal",
+      "hombres_kcal": "1400 - 1600 Kcal"
+    },
+    "obesidad_grado_2": {
+      "descripcion": "En el grado de Obesidad 2, usted ya podría presentar problemas médicos relacionados con la obesidad. Lo más conveniente es consultar a su médico para valorar su estado de salud y elegir un plan nutrimental de acuerdo a las características de valoración médica.",
+      "mujeres_kcal": "1400 - 1600 Kcal",
+      "hombres_kcal": "1800 - 2000 Kcal"
+    },
+    "obesidad_grado_3": {
+      "descripcion": "Quienes aparecen con sobrepeso en grado de Obesidad 3, requieren urgentemente de la atención de un grupo de profesionales en salud (médicos, nutriólogos, psicólogos, etc.) para que se evite al máximo la aparición de complicaciones.",
+      "mujeres_kcal": "1600 - 1800 Kcal",
+      "hombres_kcal": "2000 - 2400 Kcal"
+    }
+  },
+  "planes_alimentarios_caloricos": {
+    "1400_kcal": {
+      "desayuno": "2 rebanadas de pan de caja, 1/2 cucharada de mermelada, 1/2 pieza de quesito panela, 1/2 plátano, 1 taza de agua o té sin azúcar",
+      "colacion_1": "1 zanahoria, 2 tazas de agua natural o té sin azúcar",
+      "comida": "1 taza de caldo de pollo, 1 pieza de muslo de pollo, 2 tortillas, 1/2 taza de arroz, 30g de queso panela, 1/2 taza de zanahoria, 1/4 de aguacate, 1/2 taza de frijoles",
+      "colacion_2": "3 galletas marías o de soda, 2 tazas de agua natural o té sin azúcar",
+      "cena": "1 taza de leche, 2 rebanadas de pan tostado, 1 cucharadita de mantequilla, 1 taza de melón, 1 taza de agua o té sin azúcar"
+    },
+    "1800_kcal": {
+      "desayuno": "2 tortillas, 30g de queso panela, 1 taza de jitomate, cebolla y chile, 1 taza de agua o té sin azúcar",
+      "colacion_1": "1 manzana, cereal bajo en calorías, 2 tazas de agua",
+      "comida": "1 taza de sopa de pasta, 1 chayote, 1 tortilla, 1/2 taza de frijoles, 2 rebanadas de pan, 60g de pescado, 2 tazas de agua natural o té sin azúcar",
+      "colacion_2": "1/2 taza de arándanos, 30g de queso añejo",
+      "cena": "2 rebanadas de pan, 1 taza de avena cocida, 2 tazas de agua"
+    },
+    "2000_kcal": {
+      "desayuno": "1 taza de leche, 2 rebanadas de pan, 1 cucharadita de mantequilla, 1 taza de melón, 1 taza de agua o té sin azúcar",
+      "colacion_1": "2 guayabas chicas, 1/2 taza de hongos, 2 tazas de agua natural o té sin azúcar",
+      "comida": "1 taza de sopa de verduras, 100g de pechuga de pollo, 2 tortillas, 1/2 taza de frijoles, 60g de queso, 2 tazas de agua natural o té sin azúcar",
+      "colacion_2": "1/4 de aguacate, 1 taza de agua o té sin azúcar",
+      "cena": "2 tortillas, 1 taza de frijoles, 30g de queso, 2 tazas de agua natural o té sin azúcar"
+    }
+  },
+  "listas_de_raciones_alimentarias": {
+    "cereales_y_tuberculos": [
+      {"alimento": "Arroz blanco e integral cocido", "racion": "1/2 taza"},
+      {"alimento": "Galleta maría o salada", "racion": "5 piezas"},
+      {"alimento": "Telera", "racion": "1/2 pieza"},
+      {"alimento": "Bolillo sin migajón", "racion": "1/2 pieza"},
+      {"alimento": "Galleta para sopa", "racion": "20 piezas"},
+      {"alimento": "Tortilla de maíz o harina", "racion": "1 pieza"},
+      {"alimento": "Cereal promedio (sin azúcar)", "racion": "1/2 taza"},
+      {"alimento": "Media noche", "racion": "1 pieza"},
+      {"alimento": "Fideo, espagueti, pasta codito", "racion": "1/2 taza"},
+      {"alimento": "Palomitas naturales", "racion": "3 tazas"},
+      {"alimento": "Tostada", "racion": "1 pieza"},
+      {"alimento": "Galleta de animalitos", "racion": "6 piezas"},
+      {"alimento": "Pan de caja integral", "racion": "1 rebanada"},
+      {"alimento": "Papa", "racion": "1 pieza mediana"},
+      {"alimento": "Tamal (promedio)", "racion": "1/3 pieza"}
+    ],
+    "verduras": [
+      {"alimento": "Alfalfa germinada", "racion": "1 taza"},
+      {"alimento": "Col", "racion": "2 tazas"},
+      {"alimento": "Chile guajillo", "racion": "1 cda"},
+      {"alimento": "Pepino", "racion": "1 taza"},
+      {"alimento": "Apio", "racion": "1 taza"},
+      {"alimento": "Champiñón", "racion": "3/4 taza"},
+      {"alimento": "Chile jalapeño", "racion": "5 cdas"},
+      {"alimento": "Jícama", "racion": "1 taza"},
+      {"alimento": "Brócoli", "racion": "1 taza"},
+      {"alimento": "Chícharo", "racion": "1/2 taza"},
+      {"alimento": "Ejote", "racion": "1 taza"},
+      {"alimento": "Calabacita", "racion": "1 taza"},
+      {"alimento": "Chile chipotle", "racion": "1 cda"},
+      {"alimento": "Espinaca", "racion": "1 taza"},
+      {"alimento": "Lechuga", "racion": "2 tazas"},
+      {"alimento": "Zanahoria", "racion": "1 taza"},
+      {"alimento": "Cebolla", "racion": "1/2 taza"},
+      {"alimento": "Chile de árbol", "racion": "1 cda"},
+      {"alimento": "Flor de calabaza", "racion": "2 tazas"},
+      {"alimento": "Nopal", "racion": "2 tazas"}
+    ],
+    "productos_de_origen_animal": [
+      {"alimento": "Atún en agua", "racion": "30g"},
+      {"alimento": "Jamón de pavo cocido o de pierna", "racion": "2 rebanadas"},
+      {"alimento": "Camarón cocido", "racion": "30g"},
+      {"alimento": "Pechuga de pollo", "racion": "30g"},
+      {"alimento": "Clara de huevo", "racion": "2 piezas"},
+      {"alimento": "Queso fresco bajo en grasa", "racion": "30g"},
+      {"alimento": "Carne magra de res", "racion": "30g"},
+      {"alimento": "Pescado", "racion": "30g"},
+      {"alimento": "Guachinango", "racion": "30g"},
+      {"alimento": "Huevo", "racion": "1 pieza"}
+    ],
+    "leche": [
+      {"alimento": "Leche entera", "racion": "1 taza"},
+      {"alimento": "Yogurt light 1.5%", "racion": "1 taza"},
+      {"alimento": "Leche descremada 1%", "racion": "1 taza"},
+      {"alimento": "Yogurt natural semidescremado", "racion": "1 taza"},
+      {"alimento": "Jocoque descremado", "racion": "1 taza"},
+      {"alimento": "Leche entera en polvo", "racion": "3 cdas"},
+      {"alimento": "Leche semidescremada", "racion": "1 taza"},
+      {"alimento": "Leche evaporada", "racion": "1/2 taza"}
+    ],
+    "leguminosas": [
+      {"alimento": "Alubias", "racion": "1/2 taza"},
+      {"alimento": "Frijol cocido", "racion": "1/2 taza"},
+      {"alimento": "Lenteja cocida", "racion": "1/2 taza"},
+      {"alimento": "Alberjón cocido o seco", "racion": "1/2 taza"},
+      {"alimento": "Habas cocidas o secas", "racion": "1/2 taza"},
+      {"alimento": "Soya (frijol)", "racion": "1/2 taza"},
+      {"alimento": "Chícharo seco", "racion": "1/2 taza"},
+      {"alimento": "Garbanzo cocido", "racion": "1/2 taza"}
+    ],
+    "frutas": [
+      {"alimento": "Arándano", "racion": "1/2 taza"},
+      {"alimento": "Granada", "racion": "1 pieza"},
+      {"alimento": "Mamey", "racion": "1/3 pieza"},
+      {"alimento": "Naranja", "racion": "1 pieza"},
+      {"alimento": "Zapote", "racion": "1/4 pieza"},
+      {"alimento": "Caña de azúcar", "racion": "1 taza"},
+      {"alimento": "Guayaba", "racion": "3 piezas"},
+      {"alimento": "Mango", "racion": "1/2 pieza"},
+      {"alimento": "Plátano", "racion": "1/2 pieza"},
+      {"alimento": "Zarzamora", "racion": "1 taza"},
+      {"alimento": "Cereza", "racion": "22 piezas"},
+      {"alimento": "Durazno", "racion": "2 piezas"},
+      {"alimento": "Fresa", "racion": "10 piezas"},
+      {"alimento": "Uvas", "racion": "10 piezas"},
+      {"alimento": "Manzana", "racion": "1 pieza"},
+      {"alimento": "Melón", "racion": "1 taza"},
+      {"alimento": "Sandía", "racion": "2 tazas"}
+    ],
+    "grasas": [
+      {"alimento": "Aceite vegetal (maíz, oliva, girasol)", "racion": "1 cdita"},
+      {"alimento": "Margarina", "racion": "1 cdita"},
+      {"alimento": "Ajonjolí tostado", "racion": "1 cdita"},
+      {"alimento": "Aceituna chica", "racion": "10 piezas"},
+      {"alimento": "Mayonesa", "racion": "1 cdita"},
+      {"alimento": "Almendra", "racion": "10 piezas"},
+      {"alimento": "Aceituna chica rellena", "racion": "5 piezas"},
+      {"alimento": "Mayonesa light", "racion": "2 cditas"},
+      {"alimento": "Avellana tostada", "racion": "10 piezas"},
+      {"alimento": "Aderezos", "racion": "1 cdita"},
+      {"alimento": "Media crema", "racion": "1 cdita"},
+      {"alimento": "Cacahuate con piel enchilado", "racion": "10 piezas"},
+      {"alimento": "Aguacate", "racion": "1/4 pieza"},
+      {"alimento": "Pate de cerdo", "racion": "1 cdita"},
+      {"alimento": "Mantequilla de cacahuate", "racion": "1 cdita"},
+      {"alimento": "Crema agria", "racion": "2 cditas"},
+      {"alimento": "Queso crema untable", "racion": "2 cditas"},
+      {"alimento": "Nuez", "racion": "2 piezas"},
+      {"alimento": "Dip de cebolla (preparado)", "racion": "2 cditas"},
+      {"alimento": "Tocino frito", "racion": "1 tira"},
+      {"alimento": "Pepitas", "racion": "1 cda"},
+      {"alimento": "Grasa para cocinar en spray", "racion": "3 segundos"},
+      {"alimento": "Mole poblano en pasta", "racion": "1 cdita"},
+      {"alimento": "Piñón", "racion": "1 cda"},
+      {"alimento": "Manteca vegetal", "racion": "2 cditas"},
+      {"alimento": "Palanqueta de cacahuate", "racion": "1 pieza"},
+      {"alimento": "Pistaches", "racion": "10 piezas"},
+      {"alimento": "Mantequilla", "racion": "1 cdita"}
+    ],
+    "azucares": [
+      {"alimento": "Azúcar blanca, morena o mascabado", "racion": "2 cdas"},
+      {"alimento": "Cajeta", "racion": "2 cdas"},
+      {"alimento": "Caramelo", "racion": "1 pieza"},
+      {"alimento": "Refresco", "racion": "1/3 taza"},
+      {"alimento": "Chocolate en polvo", "racion": "1 cda"},
+      {"alimento": "Chocolate en barra", "racion": "10 g"},
+      {"alimento": "Salsa catsup", "racion": "2 cdas"},
+      {"alimento": "Gomitas", "racion": "10 piezas"},
+      {"alimento": "Leche condensada", "racion": "1 cda"},
+      {"alimento": "Jugo de naranja envasado", "racion": "1/2 taza"},
+      {"alimento": "Miel (de abeja, maíz o maple)", "racion": "1 cda"},
+      {"alimento": "Mermelada", "racion": "1 cda"}
+    ],
+    "moderados": [
+      {"alimento": "Grenetina sin sabor", "racion": "1 cda"},
+      {"alimento": "Merengue", "racion": "1 taza"},
+      {"alimento": "Cocoa en polvo con aspartame", "racion": "1 cda"},
+      {"alimento": "Caldo de camarón, res o pollo", "racion": "1 taza"},
+      {"alimento": "Polvo para preparar gelatina sin azúcar", "racion": "1 cda"},
+      {"alimento": "Agua de fruta sin azúcar", "racion": "1 taza"},
+      {"alimento": "Mostaza", "racion": "1 cda"},
+      {"alimento": "Salsa inglesa", "racion": "1 cda"},
+      {"alimento": "Vinagre", "racion": "3 cdas"},
+      {"alimento": "Edulcorante en polvo", "racion": "1 cda"},
+      {"alimento": "Helado sin azúcar", "racion": "1/2 taza"},
+      {"alimento": "Gelatina de dieta", "racion": "1 taza"}
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+// Agregar estas scripts a package.json en la sección "scripts":
+
+"scripts": {
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "lint": "eslint .",
+  "test": "jest",
+  "test:watch": "jest --watch",
+  "test:coverage": "jest --coverage",
+  "test:e2e": "cypress run",
+  "format": "prettier --write ."
+}
+
+// Dependencias que ya están instaladas:
+// - next@15
+// - react@19
+// - react-dom@19
+// - typescript
+// - tailwindcss
+// - @tailwindcss/turbopack
+// - eslint
+// - eslint-config-next
+// - @supabase/supabase-js@2.119.2
+
+// Para instalar testing (opcional):
+// npm install --save-dev jest @testing-library/react @testing-library/jest-dom cypress
+// npm install --save-dev prettier
+
+// Para instalar tipos (ya incluidos):
+// - @types/node
+// - @types/react
+// - @types/react-dom
