@@ -7,9 +7,13 @@
  */
 
 import { config } from "dotenv";
+import * as path from "path";
+import { fileURLToPath } from "url";
 
-// Cargar .env.local explícitamente
-config({ path: ".env.local" });
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Cargar .env.local desde la raíz del proyecto (ruta absoluta)
+config({ path: path.join(__dirname, "..", ".env.local") });
 
 console.log("\n🔍 Verificando variables de entorno...\n");
 

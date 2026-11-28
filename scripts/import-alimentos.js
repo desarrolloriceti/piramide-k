@@ -12,10 +12,10 @@ import * as path from "path";
 import { fileURLToPath } from "url";
 import { config } from "dotenv";
 
-// Cargar .env.local explícitamente
-config({ path: ".env.local" });
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Cargar .env.local desde la raíz del proyecto (ruta absoluta)
+config({ path: path.join(__dirname, "..", ".env.local") });
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabaseKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

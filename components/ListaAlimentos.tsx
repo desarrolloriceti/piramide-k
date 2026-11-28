@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase, supabaseConfigurado } from '@/lib/supabase';
+import { obtenerAlimentosLocales } from '@/lib/alimentos-locales';
 
 interface Alimento {
   id: string;
@@ -9,6 +10,7 @@ interface Alimento {
   racion: string;
   categoria: string;
   calorias: number;
+  planes_permitidos?: string[];
 }
 
 interface Props {
@@ -26,45 +28,46 @@ export default function ListaAlimentos({ plan }: Props) {
     cargarAlimentos();
   }, [plan]);
 
+  const aplicarLista = (lista: Alimento[]) => {
+    const alimentosFiltrados = lista.filter((alimento: any) => {
+      if (!alimento.planes_permitidos || alimento.planes_permitidos.length === 0) {
+        return true;
+      }
+      return alimento.planes_permitidos.includes(plan);
+    });
+
+    setAlimentos(alimentosFiltrados);
+    const cats = Array.from(
+      new Set(alimentosFiltrados.map((a) => a.categoria))
+    );
+    setCategorias(cats);
+    if (cats.length > 0) {
+      setCategoriaSeleccionada(cats[0]);
+    }
+  };
+
   const cargarAlimentos = async () => {
     try {
       setCargando(true);
+      setError('');
 
-      // Obtener alimentos del plan
-      const { data, error: dbError } = await supabase
-        .from('alimentos')
-        .select('*')
-        .order('categoria', { ascending: true })
-        .order('nombre', { ascending: true });
+      if (supabaseConfigurado) {
+        const { data, error: dbError } = await supabase
+          .from('alimentos')
+          .select('*')
+          .order('categoria', { ascending: true })
+          .order('nombre', { ascending: true });
 
-      if (dbError) {
-        throw dbError;
-      }
-
-      if (data) {
-        // Filtrar alimentos permitidos para este plan
-        const alimentosFiltrados = data.filter((alimento: any) => {
-          if (!alimento.planes_permitidos || alimento.planes_permitidos.length === 0) {
-            // Si no tiene restricción, está permitido en todos los planes
-            return true;
-          }
-          return alimento.planes_permitidos.includes(plan);
-        });
-
-        setAlimentos(alimentosFiltrados);
-
-        // Extraer categorías únicas
-        const cats = Array.from(
-          new Set(alimentosFiltrados.map((a: any) => a.categoria))
-        ) as string[];
-        setCategorias(cats);
-        if (cats.length > 0) {
-          setCategoriaSeleccionada(cats[0]);
+        if (!dbError && data && data.length > 0) {
+          aplicarLista(data as Alimento[]);
+          return;
         }
       }
+
+      aplicarLista(obtenerAlimentosLocales() as Alimento[]);
     } catch (err) {
-      setError('Error al cargar alimentos. Intenta de nuevo.');
       console.error('Error:', err);
+      aplicarLista(obtenerAlimentosLocales() as Alimento[]);
     } finally {
       setCargando(false);
     }

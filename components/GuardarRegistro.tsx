@@ -73,11 +73,13 @@ export default function GuardarRegistro({
       // 1. Crear o actualizar usuario
       let usuarioId: string;
 
-      const { data: usuarioExistente } = await supabase
+      const { data: usuarioExistente, error: lookupError } = await supabase
         .from('usuarios')
         .select('id')
         .eq('email', email)
-        .single();
+        .maybeSingle();
+
+      if (lookupError) throw lookupError;
 
       if (usuarioExistente) {
         // Actualizar usuario existente

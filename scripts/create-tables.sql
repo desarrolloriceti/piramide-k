@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   updated_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_usuarios_email ON usuarios(email);
+CREATE INDEX IF NOT EXISTS idx_usuarios_email ON usuarios(email);
 
 -- ============================================================
 -- 2. TABLA: registros_imc
@@ -36,8 +36,8 @@ CREATE TABLE IF NOT EXISTS registros_imc (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_registros_imc_usuario ON registros_imc(usuario_id);
-CREATE INDEX idx_registros_imc_fecha ON registros_imc(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_registros_imc_usuario ON registros_imc(usuario_id);
+CREATE INDEX IF NOT EXISTS idx_registros_imc_fecha ON registros_imc(created_at DESC);
 
 -- ============================================================
 -- 3. TABLA: alimentos (mejorada)
@@ -58,8 +58,8 @@ CREATE TABLE IF NOT EXISTS alimentos (
   updated_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_alimentos_nombre ON alimentos(nombre);
-CREATE INDEX idx_alimentos_categoria ON alimentos(categoria);
+CREATE INDEX IF NOT EXISTS idx_alimentos_nombre ON alimentos(nombre);
+CREATE INDEX IF NOT EXISTS idx_alimentos_categoria ON alimentos(categoria);
 
 -- ============================================================
 -- 4. TABLA: planes_nutricionales
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS planes_nutricionales (
   updated_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_planes_usuario ON planes_nutricionales(usuario_id);
+CREATE INDEX IF NOT EXISTS idx_planes_usuario ON planes_nutricionales(usuario_id);
 
 -- ============================================================
 -- 5. TABLA: comidas_plan
@@ -94,8 +94,8 @@ CREATE TABLE IF NOT EXISTS comidas_plan (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_comidas_plan ON comidas_plan(plan_id);
-CREATE INDEX idx_comidas_alimento ON comidas_plan(alimento_id);
+CREATE INDEX IF NOT EXISTS idx_comidas_plan ON comidas_plan(plan_id);
+CREATE INDEX IF NOT EXISTS idx_comidas_alimento ON comidas_plan(alimento_id);
 
 -- ============================================================
 -- 6. TABLA: historial_peso
@@ -109,8 +109,8 @@ CREATE TABLE IF NOT EXISTS historial_peso (
   created_at TIMESTAMP DEFAULT NOW()
 );
 
-CREATE INDEX idx_historial_peso_usuario ON historial_peso(usuario_id);
-CREATE INDEX idx_historial_peso_fecha ON historial_peso(fecha DESC);
+CREATE INDEX IF NOT EXISTS idx_historial_peso_usuario ON historial_peso(usuario_id);
+CREATE INDEX IF NOT EXISTS idx_historial_peso_fecha ON historial_peso(fecha DESC);
 
 -- ============================================================
 -- DATOS INICIALES
@@ -127,68 +127,68 @@ CREATE INDEX idx_historial_peso_fecha ON historial_peso(fecha DESC);
 -- END;
 
 -- ============================================================
--- ROW LEVEL SECURITY (RLS) - Opcional pero recomendado
+-- ROW LEVEL SECURITY (RLS) — MVP sin autenticación
+-- Políticas públicas para que ANON_KEY pueda leer/escribir.
+-- Restringir con auth.uid() cuando se agregue login.
 -- ============================================================
 
--- Habilitar RLS
 ALTER TABLE usuarios ENABLE ROW LEVEL SECURITY;
 ALTER TABLE registros_imc ENABLE ROW LEVEL SECURITY;
 ALTER TABLE planes_nutricionales ENABLE ROW LEVEL SECURITY;
 ALTER TABLE comidas_plan ENABLE ROW LEVEL SECURITY;
 ALTER TABLE historial_peso ENABLE ROW LEVEL SECURITY;
-
--- Permitir lectura pública de alimentos
 ALTER TABLE alimentos ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Allow read alimentos" ON alimentos
-  FOR SELECT USING (true);
 
--- Políticas para usuarios autenticados
-CREATE POLICY "Allow read own user" ON usuarios
-  FOR SELECT USING (auth.uid()::text = id::text);
+-- Alimentos: lectura e inserción (script de importación + app)
+DROP POLICY IF EXISTS "Allow read alimentos" ON alimentos;
+DROP POLICY IF EXISTS "Allow insert alimentos" ON alimentos;
+CREATE POLICY "Allow read alimentos" ON alimentos FOR SELECT USING (true);
+CREATE POLICY "Allow insert alimentos" ON alimentos FOR INSERT WITH CHECK (true);
 
-CREATE POLICY "Allow update own user" ON usuarios
-  FOR UPDATE USING (auth.uid()::text = id::text);
+-- Usuarios: CRUD público (formulario de registro)
+DROP POLICY IF EXISTS "Allow read own user" ON usuarios;
+DROP POLICY IF EXISTS "Allow update own user" ON usuarios;
+DROP POLICY IF EXISTS "Allow public select usuarios" ON usuarios;
+DROP POLICY IF EXISTS "Allow public insert usuarios" ON usuarios;
+DROP POLICY IF EXISTS "Allow public update usuarios" ON usuarios;
+CREATE POLICY "Allow public select usuarios" ON usuarios FOR SELECT USING (true);
+CREATE POLICY "Allow public insert usuarios" ON usuarios FOR INSERT WITH CHECK (true);
+CREATE POLICY "Allow public update usuarios" ON usuarios FOR UPDATE USING (true);
 
--- Políticas para registros de IMC
-CREATE POLICY "Allow read own imc records" ON registros_imc
-  FOR SELECT USING (auth.uid()::text = usuario_id::text);
+-- Registros IMC
+DROP POLICY IF EXISTS "Allow read own imc records" ON registros_imc;
+DROP POLICY IF EXISTS "Allow insert own imc" ON registros_imc;
+DROP POLICY IF EXISTS "Allow public select imc" ON registros_imc;
+DROP POLICY IF EXISTS "Allow public insert imc" ON registros_imc;
+CREATE POLICY "Allow public select imc" ON registros_imc FOR SELECT USING (true);
+CREATE POLICY "Allow public insert imc" ON registros_imc FOR INSERT WITH CHECK (true);
 
-CREATE POLICY "Allow insert own imc" ON registros_imc
-  FOR INSERT WITH CHECK (auth.uid()::text = usuario_id::text);
+-- Planes
+DROP POLICY IF EXISTS "Allow read own plans" ON planes_nutricionales;
+DROP POLICY IF EXISTS "Allow insert own plans" ON planes_nutricionales;
+DROP POLICY IF EXISTS "Allow update own plans" ON planes_nutricionales;
+DROP POLICY IF EXISTS "Allow public select planes" ON planes_nutricionales;
+DROP POLICY IF EXISTS "Allow public insert planes" ON planes_nutricionales;
+DROP POLICY IF EXISTS "Allow public update planes" ON planes_nutricionales;
+CREATE POLICY "Allow public select planes" ON planes_nutricionales FOR SELECT USING (true);
+CREATE POLICY "Allow public insert planes" ON planes_nutricionales FOR INSERT WITH CHECK (true);
+CREATE POLICY "Allow public update planes" ON planes_nutricionales FOR UPDATE USING (true);
 
--- Políticas para planes
-CREATE POLICY "Allow read own plans" ON planes_nutricionales
-  FOR SELECT USING (auth.uid()::text = usuario_id::text);
+-- Comidas
+DROP POLICY IF EXISTS "Allow read own comidas" ON comidas_plan;
+DROP POLICY IF EXISTS "Allow insert own comidas" ON comidas_plan;
+DROP POLICY IF EXISTS "Allow public select comidas" ON comidas_plan;
+DROP POLICY IF EXISTS "Allow public insert comidas" ON comidas_plan;
+CREATE POLICY "Allow public select comidas" ON comidas_plan FOR SELECT USING (true);
+CREATE POLICY "Allow public insert comidas" ON comidas_plan FOR INSERT WITH CHECK (true);
 
-CREATE POLICY "Allow insert own plans" ON planes_nutricionales
-  FOR INSERT WITH CHECK (auth.uid()::text = usuario_id::text);
-
-CREATE POLICY "Allow update own plans" ON planes_nutricionales
-  FOR UPDATE USING (auth.uid()::text = usuario_id::text);
-
--- Políticas para comidas
-CREATE POLICY "Allow read own comidas" ON comidas_plan
-  FOR SELECT USING (
-    plan_id IN (
-      SELECT id FROM planes_nutricionales 
-      WHERE usuario_id::text = auth.uid()::text
-    )
-  );
-
-CREATE POLICY "Allow insert own comidas" ON comidas_plan
-  FOR INSERT WITH CHECK (
-    plan_id IN (
-      SELECT id FROM planes_nutricionales 
-      WHERE usuario_id::text = auth.uid()::text
-    )
-  );
-
--- Políticas para historial de peso
-CREATE POLICY "Allow read own weight history" ON historial_peso
-  FOR SELECT USING (auth.uid()::text = usuario_id::text);
-
-CREATE POLICY "Allow insert own weight" ON historial_peso
-  FOR INSERT WITH CHECK (auth.uid()::text = usuario_id::text);
+-- Historial de peso
+DROP POLICY IF EXISTS "Allow read own weight history" ON historial_peso;
+DROP POLICY IF EXISTS "Allow insert own weight" ON historial_peso;
+DROP POLICY IF EXISTS "Allow public select peso" ON historial_peso;
+DROP POLICY IF EXISTS "Allow public insert peso" ON historial_peso;
+CREATE POLICY "Allow public select peso" ON historial_peso FOR SELECT USING (true);
+CREATE POLICY "Allow public insert peso" ON historial_peso FOR INSERT WITH CHECK (true);
 
 -- ============================================================
 -- FIN - Todas las tablas creadas
