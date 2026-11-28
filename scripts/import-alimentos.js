@@ -10,7 +10,10 @@ import { createClient } from "@supabase/supabase-js";
 import * as fs from "fs";
 import * as path from "path";
 import { fileURLToPath } from "url";
-import "dotenv/config.js"; // Cargar .env.local automáticamente
+import { config } from "dotenv";
+
+// Cargar .env.local explícitamente
+config({ path: ".env.local" });
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 

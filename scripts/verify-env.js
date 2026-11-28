@@ -6,7 +6,10 @@
  * Uso: npm run verify:env o node scripts/verify-env.js
  */
 
-import "dotenv/config.js";
+import { config } from "dotenv";
+
+// Cargar .env.local explícitamente
+config({ path: ".env.local" });
 
 console.log("\n🔍 Verificando variables de entorno...\n");
 
