@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { supabase, supabaseConfigurado } from '@/lib/supabase';
-import { obtenerAlimentosLocales } from '@/lib/alimentos-locales';
+import { useEffect, useState } from "react";
+import { supabase, supabaseConfigurado } from "@/lib/supabase";
+import { obtenerAlimentosLocales } from "@/lib/alimentos-locales";
 
 interface Alimento {
   id: string;
@@ -14,14 +14,29 @@ interface Alimento {
 }
 
 interface Props {
-  plan: 'plan_1400' | 'plan_1800' | 'plan_2000';
+  plan: "plan_1400" | "plan_1800" | "plan_2000";
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+      <path
+        d="M3.5 8.5 6.5 11.5 12.5 4.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 export default function ListaAlimentos({ plan }: Props) {
   const [alimentos, setAlimentos] = useState<Alimento[]>([]);
   const [cargando, setCargando] = useState(true);
-  const [error, setError] = useState<string>('');
-  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState<string>('');
+  const [error, setError] = useState<string>("");
+  const [categoriaSeleccionada, setCategoriaSeleccionada] = useState<string>("");
   const [categorias, setCategorias] = useState<string[]>([]);
 
   useEffect(() => {
@@ -29,7 +44,7 @@ export default function ListaAlimentos({ plan }: Props) {
   }, [plan]);
 
   const aplicarLista = (lista: Alimento[]) => {
-    const alimentosFiltrados = lista.filter((alimento: any) => {
+    const alimentosFiltrados = lista.filter((alimento) => {
       if (!alimento.planes_permitidos || alimento.planes_permitidos.length === 0) {
         return true;
       }
@@ -37,9 +52,7 @@ export default function ListaAlimentos({ plan }: Props) {
     });
 
     setAlimentos(alimentosFiltrados);
-    const cats = Array.from(
-      new Set(alimentosFiltrados.map((a) => a.categoria))
-    );
+    const cats = Array.from(new Set(alimentosFiltrados.map((a) => a.categoria)));
     setCategorias(cats);
     if (cats.length > 0) {
       setCategoriaSeleccionada(cats[0]);
@@ -49,14 +62,14 @@ export default function ListaAlimentos({ plan }: Props) {
   const cargarAlimentos = async () => {
     try {
       setCargando(true);
-      setError('');
+      setError("");
 
       if (supabaseConfigurado) {
         const { data, error: dbError } = await supabase
-          .from('alimentos')
-          .select('*')
-          .order('categoria', { ascending: true })
-          .order('nombre', { ascending: true });
+          .from("alimentos")
+          .select("*")
+          .order("categoria", { ascending: true })
+          .order("nombre", { ascending: true });
 
         if (!dbError && data && data.length > 0) {
           aplicarLista(data as Alimento[]);
@@ -66,7 +79,7 @@ export default function ListaAlimentos({ plan }: Props) {
 
       aplicarLista(obtenerAlimentosLocales() as Alimento[]);
     } catch (err) {
-      console.error('Error:', err);
+      console.error("Error:", err);
       aplicarLista(obtenerAlimentosLocales() as Alimento[]);
     } finally {
       setCargando(false);
@@ -75,29 +88,30 @@ export default function ListaAlimentos({ plan }: Props) {
 
   if (cargando) {
     return (
-      <div className="text-center py-8">
-        <p className="text-gray-600">⏳ Cargando alimentos permitidos...</p>
+      <div className="py-8 text-center">
+        <p className="text-sm text-muted">Cargando alimentos permitidos...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-4 bg-red-50 border border-red-200 rounded-lg">
-        <p className="text-red-800">❌ {error}</p>
+      <div className="rounded-xl border border-red-100 bg-red-50 p-4">
+        <p className="text-sm text-red-800">{error}</p>
       </div>
     );
   }
 
   if (alimentos.length === 0) {
     return (
-      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
-        <p className="text-yellow-800">⚠️ No hay alimentos disponibles para este plan.</p>
+      <div className="rounded-xl border border-line bg-surface p-4">
+        <p className="text-sm text-muted">
+          No hay alimentos disponibles para este plan.
+        </p>
       </div>
     );
   }
 
-  // Filtrar alimentos por categoría seleccionada
   const alimentosPorCategoria = alimentos.filter(
     (a) => a.categoria === categoriaSeleccionada
   );
@@ -105,69 +119,64 @@ export default function ListaAlimentos({ plan }: Props) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-2xl font-bold text-gray-900 mb-4">🥗 Alimentos Permitidos</h3>
-        <p className="text-gray-600 mb-6">
-          Estos son los alimentos que puedes consumir dentro de tu plan calórico. Las porciones
+        <h3 className="text-xl font-semibold text-ink">Alimentos permitidos</h3>
+        <p className="mt-1 text-sm text-muted">
+          Alimentos que puedes consumir dentro de tu plan calórico. Las porciones
           están indicadas en cada uno.
         </p>
       </div>
 
-      {/* Selector de Categorías */}
-      <div>
-        <label className="block text-sm font-semibold text-gray-700 mb-3">
-          Selecciona una categoría:
-        </label>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-          {categorias.map((categoria) => (
+      <div className="flex flex-wrap gap-2">
+        {categorias.map((categoria) => {
+          const activa = categoriaSeleccionada === categoria;
+          return (
             <button
               key={categoria}
+              type="button"
               onClick={() => setCategoriaSeleccionada(categoria)}
-              className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                categoriaSeleccionada === categoria
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition ${
+                activa
+                  ? "border-brand bg-brand text-white"
+                  : "border-line bg-white text-muted hover:border-brand-light"
               }`}
             >
+              {activa && <CheckIcon />}
               {categoria}
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      {/* Lista de Alimentos */}
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
-        <div className="p-4 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-          <h4 className="font-bold text-lg">
-            {categoriaSeleccionada} ({alimentosPorCategoria.length} alimentos)
+      <div className="overflow-hidden rounded-2xl border border-line bg-white">
+        <div className="border-b border-line bg-surface px-4 py-3">
+          <h4 className="font-semibold text-ink">
+            {categoriaSeleccionada}{" "}
+            <span className="font-normal text-muted">
+              ({alimentosPorCategoria.length})
+            </span>
           </h4>
         </div>
 
-        <div className="divide-y divide-gray-200">
+        <div className="flex flex-wrap gap-2 p-4">
           {alimentosPorCategoria.map((alimento) => (
             <div
               key={alimento.id}
-              className="p-4 hover:bg-blue-50 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm text-ink"
             >
-              <div className="flex justify-between items-start mb-2">
-                <h5 className="font-semibold text-gray-900">{alimento.nombre}</h5>
-                {alimento.calorias > 0 && (
-                  <span className="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">
-                    {alimento.calorias} kcal
-                  </span>
-                )}
-              </div>
-              <p className="text-sm text-gray-600">
-                <strong>Porción:</strong> {alimento.racion}
-              </p>
+              <span>{alimento.nombre}</span>
+              <span className="text-muted">· {alimento.racion}</span>
+              {alimento.calorias > 0 && (
+                <span className="rounded-full bg-brand-muted px-1.5 text-[11px] font-medium text-brand">
+                  {alimento.calorias} kcal
+                </span>
+              )}
             </div>
           ))}
         </div>
 
-        <div className="p-4 bg-gray-50 text-sm text-gray-600">
-          <p>
-            💡 <strong>Tip:</strong> Puedes combinar estos alimentos de forma libre dentro de
-            tu plan calórico. Consulta con un nutriólogo para un plan personalizado.
-          </p>
+        <div className="border-t border-line bg-surface px-4 py-3 text-sm text-muted">
+          Combina estos alimentos dentro de tu plan calórico. Consulta a un
+          nutriólogo para un plan personalizado.
         </div>
       </div>
     </div>

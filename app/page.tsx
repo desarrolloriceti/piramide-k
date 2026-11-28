@@ -1,86 +1,63 @@
-import CalculadoraIMC from '@/components/CalculadoraIMC';
+import CalculadoraIMC from "@/components/CalculadoraIMC";
+import PiramideAlimentaria from "@/components/PiramideAlimentaria";
 
 export default function Home() {
   return (
-    <div className="space-y-12">
-      {/* Hero Section */}
-      <section className="text-center space-y-6 py-12">
-        <h2 className="text-5xl font-bold text-gray-900">
-          Bienvenido a <span className="text-blue-600">Piramide K</span>
-        </h2>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-          Tu plataforma de planificación nutricional personalizada. Análisis
-          científico de alimentos y planes de nutrición adaptados a tus
-          necesidades.
-        </p>
-      </section>
-
-      {/* Calculadora IMC - Sección Principal */}
-      <section className="py-12">
-        <CalculadoraIMC />
-      </section>
-
-      {/* Features Section */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12">
-        <div className="p-8 bg-white rounded-lg shadow-lg hover:shadow-xl transition">
-          <div className="text-4xl mb-4">📊</div>
-          <h3 className="text-xl font-bold mb-2">Análisis Detallado</h3>
-          <p className="text-gray-600">
-            Información nutricional completa de miles de alimentos con datos
-            verificados científicamente.
-          </p>
-        </div>
-
-        <div className="p-8 bg-white rounded-lg shadow-lg hover:shadow-xl transition">
-          <div className="text-4xl mb-4">🎯</div>
-          <h3 className="text-xl font-bold mb-2">Planes Personalizados</h3>
-          <p className="text-gray-600">
-            Planes de nutrición adaptados a tus objetivos, alergias y
-            preferencias dietéticas.
-          </p>
-        </div>
-
-        <div className="p-8 bg-white rounded-lg shadow-lg hover:shadow-xl transition">
-          <div className="text-4xl mb-4">📱</div>
-          <h3 className="text-xl font-bold mb-2">Seguimiento en Tiempo Real</h3>
-          <p className="text-gray-600">
-            Monitorea tu progreso, macronutrientes y metas diarias desde
-            cualquier dispositivo.
-          </p>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg p-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <div>
-            <div className="text-5xl font-bold mb-2">+5000</div>
-            <p className="text-blue-100">Alimentos en la Base de Datos</p>
+    <div>
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-16">
+          <div className="space-y-5">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-brand-light">
+              Plan nutricional personalizado
+            </p>
+            <h1 className="text-4xl font-semibold leading-tight text-ink md:text-5xl">
+              Conoce tu IMC y arma tu menú de la semana
+            </h1>
+            <p className="max-w-lg text-base leading-relaxed text-muted md:text-lg">
+              Calcula tu índice de masa corporal, elige los alimentos que sí
+              comes y recibe un plan de 7 días con porciones ajustadas a tu
+              requerimiento calórico.
+            </p>
           </div>
-          <div>
-            <div className="text-5xl font-bold mb-2">100%</div>
-            <p className="text-blue-100">Datos Verificados</p>
-          </div>
-          <div>
-            <div className="text-5xl font-bold mb-2">24/7</div>
-            <p className="text-blue-100">Disponible Siempre</p>
+          <div className="flex justify-center">
+            <PiramideAlimentaria className="w-full max-w-xs md:max-w-sm" />
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="text-center py-12 space-y-6">
-        <h2 className="text-3xl font-bold text-gray-900">
-          ¿Listo para Comenzar tu Viaje Nutricional?
-        </h2>
-        <p className="text-gray-600 max-w-xl mx-auto">
-          Únete a miles de usuarios que ya están mejorando su salud y bienestar
-          con Piramide K.
-        </p>
-        <button className="px-8 py-4 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition text-lg">
-          Crear Mi Perfil Gratuito
-        </button>
-      </section>
+      <div className="mx-auto max-w-6xl space-y-16 px-4 py-12">
+        <section className="grid gap-5 md:grid-cols-3">
+          <article className="rounded-2xl border border-line bg-white p-6 shadow-[0_1px_3px_rgba(45,106,79,0.06)]">
+            <h2 className="mb-2 text-lg font-semibold text-ink">
+              Evaluación clínica
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              El IMC se calcula con la fórmula de la OMS y se traduce a un plan
+              calórico de 1400, 1800 o 2000 kcal.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-line bg-white p-6 shadow-[0_1px_3px_rgba(45,106,79,0.06)]">
+            <h2 className="mb-2 text-lg font-semibold text-ink">
+              Alimentos equivalentes
+            </h2>
+            <p className="text-sm leading-relaxed text-muted">
+              Selecciona favoritos por grupo: cereales, verduras, proteínas,
+              frutas y grasas, con raciones definidas.
+            </p>
+          </article>
+          <article className="rounded-2xl border border-line bg-white p-6 shadow-[0_1px_3px_rgba(45,106,79,0.06)]">
+            <h2 className="mb-2 text-lg font-semibold text-ink">Menú semanal</h2>
+            <p className="text-sm leading-relaxed text-muted">
+              El sistema arma desayuno, colaciones, comida y cena para cada día,
+              respetando las porciones del plan.
+            </p>
+          </article>
+        </section>
+
+        <section id="calculadora">
+          <CalculadoraIMC />
+        </section>
+      </div>
     </div>
   );
 }

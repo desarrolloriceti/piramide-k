@@ -9,11 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#2563eb",
-        secondary: "#1e40af",
+        brand: {
+          DEFAULT: "#2D6A4F",
+          dark: "#1B4332",
+          light: "#95D5B2",
+          muted: "#D8F3DC",
+        },
+        surface: "#F8F9FA",
+        ink: "#1B3A2B",
+        muted: "#5C6B63",
+        line: "#E4ECE7",
       },
       fontFamily: {
-        sans: ["var(--font-inter)"],
+        sans: ["var(--font-inter)", "Inter", "ui-sans-serif", "system-ui"],
       },
     },
   },

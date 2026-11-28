@@ -123,8 +123,8 @@ describe('CalculadoraIMC Component', () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(screen.getByText(/22\.8/)).toBeInTheDocument();
-        expect(screen.getByText(/Normal/)).toBeInTheDocument();
+        expect(screen.getAllByText(/22\.9/).length).toBeGreaterThan(0);
+        expect(screen.getAllByText(/Normal/).length).toBeGreaterThan(0);
       });
     });
 
@@ -149,7 +149,7 @@ describe('CalculadoraIMC Component', () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(screen.getByText(/Obeso/)).toBeInTheDocument();
+        expect(screen.getAllByText(/Obeso/).length).toBeGreaterThan(0);
       });
     });
   });
@@ -175,14 +175,13 @@ describe('CalculadoraIMC Component', () => {
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(screen.getByText(/Tu Resultado de IMC/i)).toBeInTheDocument();
+        expect(screen.getByText(/Tu resultado de IMC/i)).toBeInTheDocument();
       });
     });
 
-    it('debe permitir ver alimentos permitidos', async () => {
+    it('muestra el selector de favoritos para armar el menú', async () => {
       render(<CalculadoraIMC />);
 
-      // Calcular primero
       fireEvent.change(screen.getByLabelText(/Peso \(kg\)/i), {
         target: { value: '70' },
       });
@@ -200,17 +199,12 @@ describe('CalculadoraIMC Component', () => {
       fireEvent.click(calcButton);
 
       await waitFor(() => {
-        expect(screen.getByText(/Tu Resultado de IMC/i)).toBeInTheDocument();
-      });
-
-      // Luego mostrar alimentos
-      const alimentosButton = screen.getByRole('button', {
-        name: /Ver Alimentos Permitidos/i,
-      });
-      fireEvent.click(alimentosButton);
-
-      await waitFor(() => {
-        expect(screen.getByText(/Alimentos Permitidos/i)).toBeInTheDocument();
+        expect(
+          screen.getByText(/Elige tus alimentos favoritos/i)
+        ).toBeInTheDocument();
+        expect(
+          screen.getByRole('button', { name: /Armar menú de 7 días/i })
+        ).toBeInTheDocument();
       });
     });
   });

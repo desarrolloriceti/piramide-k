@@ -152,7 +152,7 @@ export default function GuardarRegistro({
 
       setMensaje({
         tipo: 'exito',
-        texto: `✅ ¡Registro guardado! Hola ${nombre}, tu IMC es ${resultado.imc.toFixed(1)} (${resultado.categoria})`,
+        texto: `Registro guardado. Hola ${nombre}, tu IMC es ${resultado.imc.toFixed(1)} (${resultado.categoria})`,
       });
 
       // Limpiar formulario
@@ -167,7 +167,7 @@ export default function GuardarRegistro({
       console.error('Error al guardar:', err);
       setMensaje({
         tipo: 'error',
-        texto: `❌ Error al guardar: ${err.message || 'Intenta de nuevo'}`,
+        texto: `Error al guardar: ${err.message || "Intenta de nuevo"}`,
       });
     } finally {
       setCargando(false);
@@ -175,48 +175,53 @@ export default function GuardarRegistro({
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
-      <h3 className="text-2xl font-bold text-gray-900 mb-4">💾 Guardar tu Registro</h3>
-      <p className="text-gray-600 mb-6">
+    <div className="rounded-2xl border border-line bg-white p-6">
+      <h3 className="mb-2 text-xl font-semibold text-ink">Guardar tu registro</h3>
+      <p className="mb-6 text-sm text-muted">
         Ingresa tus datos para guardar tu registro de IMC y recibir seguimiento personalizado.
       </p>
 
       <form onSubmit={handleGuardar} className="space-y-4">
         {/* Email */}
-        <div>
-          <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-            Email
-          </label>
+        <div className="relative">
           <input
             type="email"
             id="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="tu@email.com"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none"
+            placeholder=" "
+            className="peer w-full rounded-xl border border-line bg-white px-4 pb-2 pt-5 text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
             disabled={cargando}
           />
+          <label
+            htmlFor="email"
+            className="pointer-events-none absolute left-4 top-3.5 text-sm text-muted transition-all peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-medium peer-focus:text-brand peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-medium peer-[:not(:placeholder-shown)]:text-brand"
+          >
+            Email
+          </label>
         </div>
 
-        {/* Nombre */}
-        <div>
-          <label htmlFor="nombre" className="block text-sm font-semibold text-gray-700 mb-2">
-            Nombre
-          </label>
+        <div className="relative">
           <input
             type="text"
             id="nombre"
             value={nombre}
             onChange={(e) => setNombre(e.target.value)}
-            placeholder="Tu nombre"
-            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent outline-none"
+            placeholder=" "
+            className="peer w-full rounded-xl border border-line bg-white px-4 pb-2 pt-5 text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand-light"
             disabled={cargando}
           />
+          <label
+            htmlFor="nombre"
+            className="pointer-events-none absolute left-4 top-3.5 text-sm text-muted transition-all peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-medium peer-focus:text-brand peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:font-medium peer-[:not(:placeholder-shown)]:text-brand"
+          >
+            Nombre
+          </label>
         </div>
 
         {/* Resumen de Datos */}
-        <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-gray-700">
-          <h4 className="font-semibold mb-2 text-gray-900">📊 Resumen a Guardar:</h4>
+        <div className="rounded-xl border border-line bg-surface p-4 text-sm text-ink">
+          <h4 className="mb-2 font-semibold text-ink">Resumen a guardar</h4>
           <ul className="space-y-1">
             <li>
               <strong>IMC:</strong> {resultado.imc.toFixed(1)}
@@ -250,12 +255,12 @@ export default function GuardarRegistro({
         <button
           type="submit"
           disabled={cargando}
-          className="w-full px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          className="w-full rounded-xl bg-brand px-6 py-3 font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-gray-300"
         >
-          {cargando ? '⏳ Guardando...' : '✅ Guardar Registro'}
+          {cargando ? "Guardando..." : "Guardar registro"}
         </button>
 
-        <p className="text-xs text-gray-500 text-center">
+        <p className="text-center text-xs text-muted">
           Tus datos se guardarán de forma segura en nuestra base de datos.
         </p>
       </form>

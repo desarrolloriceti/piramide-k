@@ -16,77 +16,29 @@ export default function AlimentoCard({
   categoria,
 }: Props) {
   return (
-    <div className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow">
+    <div className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_3px_rgba(45,106,79,0.06)]">
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-gray-900">{nombre}</h3>
-        <p className="text-sm text-gray-500">{categoria}</p>
+        <h3 className="text-lg font-semibold text-ink">{nombre}</h3>
+        <p className="text-sm text-muted">{categoria}</p>
       </div>
 
-      <div className="space-y-3">
-        {/* Calorías - Destaca la principal */}
-        <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-lg p-3">
-          <p className="text-sm text-gray-600">Calorías por 100g</p>
-          <p className="text-2xl font-bold text-blue-600">{calorias} kcal</p>
-        </div>
-
-        {/* Macronutrientes */}
-        <div className="grid grid-cols-3 gap-3">
-          <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">Proteínas</p>
-            <p className="text-lg font-semibold text-gray-900">{proteinas}g</p>
-          </div>
-          <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">Carbohidratos</p>
-            <p className="text-lg font-semibold text-gray-900">
-              {carbohidratos}g
-            </p>
-          </div>
-          <div className="text-center p-3 bg-gray-50 rounded-lg">
-            <p className="text-xs text-gray-600 mb-1">Grasas</p>
-            <p className="text-lg font-semibold text-gray-900">{grasas}g</p>
-          </div>
-        </div>
+      <div className="rounded-xl bg-surface p-3">
+        <p className="text-xs text-muted">Calorías por 100 g</p>
+        <p className="text-2xl font-semibold text-brand">{calorias} kcal</p>
       </div>
 
-      {/* Barra de proporción nutricional */}
-      <div className="mt-4 space-y-2">
-        <p className="text-xs font-semibold text-gray-700">Proporción</p>
-        <div className="flex gap-1 h-2 rounded-full overflow-hidden bg-gray-200">
-          <div
-            className="bg-red-500"
-            style={{
-              width: `${(proteinas * 4) / calorias * 100}%`,
-            }}
-            title={`Proteínas: ${proteinas}g`}
-          />
-          <div
-            className="bg-yellow-500"
-            style={{
-              width: `${(carbohidratos * 4) / calorias * 100}%`,
-            }}
-            title={`Carbohidratos: ${carbohidratos}g`}
-          />
-          <div
-            className="bg-orange-500"
-            style={{
-              width: `${(grasas * 9) / calorias * 100}%`,
-            }}
-            title={`Grasas: ${grasas}g`}
-          />
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        <div className="rounded-xl bg-surface p-2 text-center">
+          <p className="text-[11px] text-muted">Proteínas</p>
+          <p className="font-semibold text-ink">{proteinas}g</p>
         </div>
-        <div className="flex gap-4 text-xs">
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-red-500 rounded-full" />
-            Proteínas
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-yellow-500 rounded-full" />
-            Carbohidratos
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2 h-2 bg-orange-500 rounded-full" />
-            Grasas
-          </span>
+        <div className="rounded-xl bg-surface p-2 text-center">
+          <p className="text-[11px] text-muted">Carbos</p>
+          <p className="font-semibold text-ink">{carbohidratos}g</p>
+        </div>
+        <div className="rounded-xl bg-surface p-2 text-center">
+          <p className="text-[11px] text-muted">Grasas</p>
+          <p className="font-semibold text-ink">{grasas}g</p>
         </div>
       </div>
     </div>

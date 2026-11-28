@@ -20,7 +20,7 @@ describe('Función calcularIMC', () => {
 
   it('debe calcular IMC para diferentes valores', () => {
     expect(calcularIMC(50, 1.60)).toBe(19.53); // Bajo peso
-    expect(calcularIMC(90, 1.70)).toBe(31.07); // Obeso
+    expect(calcularIMC(90, 1.70)).toBe(31.14); // Obeso
     expect(calcularIMC(60, 1.65)).toBe(22.04); // Normal
   });
 

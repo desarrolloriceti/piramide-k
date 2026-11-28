@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import LogoHoja from "@/components/LogoHoja";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Piramide K - Nutrición Inteligente",
-  description: "Planificación nutricional personalizada con análisis científico",
+  title: "Piramide K — Nutrición inteligente",
+  description:
+    "Calcula tu IMC y recibe un menú semanal personalizado según tu plan calórico.",
 };
 
 export default function RootLayout({
@@ -15,69 +21,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="bg-gray-50">
-      <body className={`${inter.className} bg-gray-50 text-gray-900`}>
-        <div className="flex flex-col min-h-screen">
-          {/* Header */}
-          <header className="bg-gradient-to-r from-blue-600 to-blue-800 text-white shadow-lg">
-            <div className="max-w-7xl mx-auto px-4 py-4">
-              <h1 className="text-3xl font-bold">🥗 Piramide K</h1>
-              <p className="text-blue-100">Nutrición Inteligente</p>
+    <html lang="es" className={inter.variable}>
+      <body className={`${inter.className} bg-surface text-ink antialiased`}>
+        <div className="flex min-h-screen flex-col">
+          <header className="border-b border-line bg-white">
+            <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
+              <LogoHoja className="h-9 w-9" />
+              <div>
+                <p className="text-lg font-semibold tracking-tight text-brand">
+                  Piramide K
+                </p>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                  Nutrición
+                </p>
+              </div>
             </div>
           </header>
 
-          {/* Main Content */}
-          <main className="flex-1 max-w-7xl mx-auto w-full px-4 py-8">
-            {children}
-          </main>
+          <main className="flex-1">{children}</main>
 
-          {/* Footer */}
-          <footer className="bg-gray-800 text-white mt-12">
-            <div className="max-w-7xl mx-auto px-4 py-8">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                  <h3 className="font-bold mb-2">Piramide K</h3>
-                  <p className="text-gray-400">
-                    Planificación nutricional basada en datos científicos
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-bold mb-2">Enlaces</h3>
-                  <ul className="space-y-2 text-gray-400">
-                    <li>
-                      <a href="#" className="hover:text-white transition">
-                        Inicio
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-white transition">
-                        Alimentos
-                      </a>
-                    </li>
-                    <li>
-                      <a href="#" className="hover:text-white transition">
-                        Planes
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-bold mb-2">Contacto</h3>
-                  <p className="text-gray-400">
-                    <a
-                      href="mailto:info@piramidek.com"
-                      className="hover:text-white transition"
-                    >
-                      info@piramidek.com
-                    </a>
-                  </p>
-                </div>
-              </div>
-              <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-                <p>
-                  &copy; 2024 Piramide K. Todos los derechos reservados.
-                </p>
-              </div>
+          <footer className="border-t border-line bg-white">
+            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-sm text-muted">
+              <span className="font-medium text-brand">Piramide K</span>
+              <span>© 2026</span>
             </div>
           </footer>
         </div>
