@@ -1,0 +1,22 @@
+# ESLint ignore configuration
+
+# Node modules
+node_modules/
+.next/
+
+# Tests (excluded from main build)
+__tests__/
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+
+# Build output
+out/
+build/
+dist/
+
+# Dependencies
+*.lock
+yarn.lock
+package-lock.json
