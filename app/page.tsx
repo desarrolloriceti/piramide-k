@@ -1,3 +1,5 @@
+import CalculadoraIMC from '@/components/CalculadoraIMC';
+
 export default function Home() {
   return (
     <div className="space-y-12">
@@ -11,14 +13,11 @@ export default function Home() {
           científico de alimentos y planes de nutrición adaptados a tus
           necesidades.
         </p>
-        <div className="flex gap-4 justify-center pt-4">
-          <button className="px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
-            Comenzar Ahora
-          </button>
-          <button className="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition">
-            Conocer Más
-          </button>
-        </div>
+      </section>
+
+      {/* Calculadora IMC - Sección Principal */}
+      <section className="py-12">
+        <CalculadoraIMC />
       </section>
 
       {/* Features Section */}

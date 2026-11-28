@@ -58,6 +58,19 @@ async function importarAlimentos() {
             throw errorCheck;
           }
 
+          // Determinar planes permitidos según categoría
+          let planesPermitidos = ["plan_1400", "plan_1800", "plan_2000"];
+          
+          if (categoria === "verduras" || categoria === "frutas") {
+            planesPermitidos = ["plan_1400", "plan_1800", "plan_2000"];
+          } else if (categoria === "productos_de_origen_animal") {
+            planesPermitidos = ["plan_1400", "plan_1800", "plan_2000"];
+          } else if (categoria === "leguminosas") {
+            planesPermitidos = ["plan_1800", "plan_2000"];
+          } else if (categoria === "grasas" || categoria === "azucares") {
+            planesPermitidos = ["plan_1800", "plan_2000"];
+          }
+
           // Insertar nuevo alimento
           const { data, error } = await supabase
             .from("alimentos")
@@ -74,6 +87,7 @@ async function importarAlimentos() {
                 carbohidratos: 0,
                 grasas: 0,
                 fibra: 0,
+                planes_permitidos: planesPermitidos,
               },
             ])
             .select();
